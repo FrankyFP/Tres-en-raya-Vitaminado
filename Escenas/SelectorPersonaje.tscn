@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b8evudcq86nnl"]
+[gd_scene load_steps=10 format=3 uid="uid://b8evudcq86nnl"]
 
 [ext_resource type="Script" uid="uid://vdk81yalwewi" path="res://Scripts/SelectorPersonaje.gd" id="1_lcrij"]
 [ext_resource type="AudioStream" uid="uid://bmvdomlcn2sab" path="res://Assets/Lygus_hover.mp3" id="2_7s6ov"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://62nhj6c0ibqk" path="res://Assets/Spy_hover.mp3" id="3_bfieg"]
 [ext_resource type="Texture2D" uid="uid://bm1um8jfnq48f" path="res://Assets/Lygus_image.webp" id="3_pdpeo"]
 [ext_resource type="Texture2D" uid="uid://dub40gu3patdm" path="res://Assets/Spy_image.png" id="4_bfieg"]
+[ext_resource type="AudioStream" uid="uid://c5gejjaedgvot" path="res://Assets/Select.mp3" id="7_dwwf3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mv8ui"]
 shader = ExtResource("2_mv8ui")
@@ -113,6 +114,11 @@ panning_strength = 0.0
 [node name="Spy_hover" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_bfieg")
 volume_db = -5.0
+panning_strength = 0.0
+
+[node name="Select" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_dwwf3")
+autoplay = true
 panning_strength = 0.0
 
 [connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/ButtonLygus" to="." method="_on_button_lygus_mouse_entered"]

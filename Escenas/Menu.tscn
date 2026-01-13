@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dkkhrqevtswt7"]
+[gd_scene load_steps=5 format=3 uid="uid://dkkhrqevtswt7"]
 
 [ext_resource type="Script" uid="uid://ds134rv1rpve4" path="res://Scripts/Button_empezar.gd" id="1_xe2ru"]
 [ext_resource type="Script" uid="uid://b2gpu8lp504n8" path="res://Escenas/button_ajustes.gd" id="2_xhjix"]
 [ext_resource type="VideoStream" uid="uid://chrctwp53ufhs" path="res://Assets/Ajustes.ogv" id="3_o2l53"]
+[ext_resource type="AudioStream" uid="uid://bwa3vdr08awbk" path="res://Assets/Intro.mp3" id="4_425bc"]
 
 [node name="Menu" type="CanvasLayer"]
 
@@ -66,6 +67,12 @@ stream = ExtResource("3_o2l53")
 volume_db = -20.0
 expand = true
 loop = true
+
+[node name="Intro" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_425bc")
+volume_db = -3.0
+autoplay = true
+panning_strength = 0.0
 
 [connection signal="pressed" from="VBoxContainer/ButtonEmpezar" to="VBoxContainer/ButtonEmpezar" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/ButtonAjustes" to="VBoxContainer/ButtonEmpezar" method="_on_button_ajustes_pressed"]
