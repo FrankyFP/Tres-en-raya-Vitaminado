@@ -1,0 +1,260 @@
+[gd_scene load_steps=12 format=3 uid="uid://djg3wyo6xykqm"]
+
+[ext_resource type="Script" uid="uid://cjmqm10o52ofd" path="res://Scripts/TableroScript.gd" id="1_mqx5r"]
+[ext_resource type="PackedScene" uid="uid://bv304ann5gj47" path="res://Escenas/Prefab/button.tscn" id="2_ao76r"]
+[ext_resource type="Script" uid="uid://dsdwin3fx8rfi" path="res://Scripts/ButtonLygusRemove.gd" id="3_y63vp"]
+[ext_resource type="AudioStream" uid="uid://d18af4sprp1i5" path="res://Assets/Spy_intro.mp3" id="4_ao76r"]
+[ext_resource type="AudioStream" uid="uid://bmvdomlcn2sab" path="res://Assets/Lygus_hover.mp3" id="4_qcf8k"]
+[ext_resource type="Script" uid="uid://do8jykpwd7w5m" path="res://Escenas/button_atacar.gd" id="4_yvbnv"]
+[ext_resource type="AudioStream" uid="uid://oir2r6lpoe3r" path="res://Assets/Spy_ability.mp3" id="7_almmo"]
+[ext_resource type="VideoStream" uid="uid://prrqxpsq3ysi" path="res://Assets/Spy_active.ogv" id="8_6oy15"]
+[ext_resource type="AudioStream" uid="uid://cxhgpt1077ap" path="res://Assets/Lygus_Active.mp3" id="8_xhvds"]
+[ext_resource type="AudioStream" uid="uid://bfoo0yn51vtl1" path="res://Assets/Lygus_after_active.mp3" id="9_mws4v"]
+[ext_resource type="VideoStream" uid="uid://b764iwg0ugfrt" path="res://Assets/Lygus_Active_Video.ogv" id="10_mws4v"]
+
+[node name="Tablero" type="Control"]
+custom_minimum_size = Vector2(480, 480)
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 336.0
+offset_top = 84.0
+offset_right = -336.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_mqx5r")
+
+[node name="VBoxContainerVictorias" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.27083328
+anchor_top = 0.38958332
+anchor_right = 0.065000005
+anchor_bottom = 0.606
+offset_left = 7.0
+offset_right = -0.20000267
+offset_bottom = 0.11999512
+
+[node name="LabelVictoriasLocal" type="Label" parent="VBoxContainerVictorias"]
+layout_mode = 2
+text = "Victoria Local: 0"
+
+[node name="LabelVictoriasVisitante" type="Label" parent="VBoxContainerVictorias"]
+layout_mode = 2
+text = "Victoria Visitante: 0"
+
+[node name="LabelEmpates" type="Label" parent="VBoxContainerVictorias"]
+layout_mode = 2
+text = "Empates: 0"
+
+[node name="LabelRonda" type="Label" parent="VBoxContainerVictorias"]
+layout_mode = 2
+text = "Ronda: 1"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+
+[node name="Button" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+tablero = NodePath("../../..")
+
+[node name="Button2" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(1, 0)
+tablero = NodePath("../../..")
+
+[node name="Button3" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(2, 0)
+tablero = NodePath("../../..")
+
+[node name="Button4" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(0, 1)
+tablero = NodePath("../../..")
+
+[node name="Button5" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(1, 1)
+tablero = NodePath("../../..")
+
+[node name="Button6" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(2, 1)
+tablero = NodePath("../../..")
+
+[node name="Button7" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(0, 2)
+tablero = NodePath("../../..")
+
+[node name="Button8" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(1, 2)
+tablero = NodePath("../../..")
+
+[node name="Button9" parent="HBoxContainer/GridContainer" node_paths=PackedStringArray("tablero") instance=ExtResource("2_ao76r")]
+layout_mode = 2
+id = Vector2(2, 2)
+tablero = NodePath("../../..")
+
+[node name="LabelJugador" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008333334
+anchor_top = -0.07083333
+anchor_right = 0.99583334
+anchor_bottom = -0.022916667
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="LabelVictoria" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020833334
+anchor_top = 1.0104166
+anchor_right = 0.99583334
+anchor_bottom = 1.0583333
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonContinuar" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Continuar"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0145833
+anchor_top = 0.43125
+anchor_right = 1.26875
+anchor_bottom = 0.56875
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ButtonLygusRemove" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Remover Ficha"
+script = ExtResource("3_y63vp")
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonAtacar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Atacar"
+script = ExtResource("4_yvbnv")
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonReiniciar" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.717
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.075
+offset_left = -0.16000366
+offset_top = 5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Reiniciar partida"
+
+[node name="Spy_intro" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ao76r")
+volume_db = -5.0
+panning_strength = 0.0
+
+[node name="Lygus_hover" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_qcf8k")
+volume_db = -5.0
+panning_strength = 0.0
+
+[node name="Spy_counter" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_almmo")
+panning_strength = 0.0
+
+[node name="Lygus_Active" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_xhvds")
+panning_strength = 0.0
+
+[node name="Lygus_after_active" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_mws4v")
+panning_strength = 0.0
+
+[node name="FondoCounter" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -566.0
+offset_top = -264.0
+offset_right = 615.0
+offset_bottom = 299.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Spy_counter_video" type="VideoStreamPlayer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -428.0
+offset_top = -568.0
+offset_right = 428.0
+offset_bottom = 568.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("8_6oy15")
+volume_db = -10.0
+
+[node name="Lygus_Active_Video" type="VideoStreamPlayer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("10_mws4v")
+
+[connection signal="pressed" from="ButtonContinuar" to="." method="_on_button_continuar_pressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonLygusRemove" to="VBoxContainer/ButtonLygusRemove" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonAtacar" to="VBoxContainer/ButtonAtacar" method="_on_pressed"]
+[connection signal="pressed" from="ButtonReiniciar" to="." method="_on_button_reiniciar_pressed"]
+[connection signal="finished" from="Spy_counter_video" to="." method="_on_spy_counter_video_finished"]
+[connection signal="finished" from="Lygus_Active_Video" to="." method="_on_lygus_active_video_finished"]

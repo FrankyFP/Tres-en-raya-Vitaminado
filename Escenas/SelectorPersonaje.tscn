@@ -1,0 +1,124 @@
+[gd_scene load_steps=9 format=3 uid="uid://b8evudcq86nnl"]
+
+[ext_resource type="Script" uid="uid://vdk81yalwewi" path="res://Scripts/SelectorPersonaje.gd" id="1_lcrij"]
+[ext_resource type="AudioStream" uid="uid://bmvdomlcn2sab" path="res://Assets/Lygus_hover.mp3" id="2_7s6ov"]
+[ext_resource type="Shader" uid="uid://i3dedjx6alrp" path="res://Escenas/SelectorPersonaje.gdshader" id="2_mv8ui"]
+[ext_resource type="AudioStream" uid="uid://62nhj6c0ibqk" path="res://Assets/Spy_hover.mp3" id="3_bfieg"]
+[ext_resource type="Texture2D" uid="uid://bm1um8jfnq48f" path="res://Assets/Lygus_image.webp" id="3_pdpeo"]
+[ext_resource type="Texture2D" uid="uid://dub40gu3patdm" path="res://Assets/Spy_image.png" id="4_bfieg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mv8ui"]
+shader = ExtResource("2_mv8ui")
+shader_parameter/offset = 5.0000002375
+
+[sub_resource type="LabelSettings" id="LabelSettings_rr76i"]
+font_size = 30
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
+[node name="SelectorPersonaje" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lcrij")
+
+[node name="Spy_image" type="TextureRect" parent="."]
+visible = false
+use_parent_material = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.25
+offset_top = -350.5
+offset_right = 315.25
+offset_bottom = 350.5
+texture = ExtResource("4_bfieg")
+expand_mode = 1
+
+[node name="Lygus_image" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -407.75
+offset_top = -375.25
+offset_right = 407.75
+offset_bottom = 375.25
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pdpeo")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_mv8ui")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.5
+offset_top = -57.0
+offset_right = 94.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Local"
+label_settings = SubResource("LabelSettings_rr76i")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="ButtonLygus" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Lygus"
+
+[node name="ButtonSpy" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Spy"
+
+[node name="ButtonStart" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Start"
+
+[node name="Lygus_hover" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_7s6ov")
+volume_db = -5.0
+panning_strength = 0.0
+
+[node name="Spy_hover" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_bfieg")
+volume_db = -5.0
+panning_strength = 0.0
+
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/ButtonLygus" to="." method="_on_button_lygus_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/HBoxContainer/ButtonLygus" to="." method="_on_button_lygus_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ButtonLygus" to="." method="_on_button_lygus_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/ButtonSpy" to="." method="_on_button_spy_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/HBoxContainer/ButtonSpy" to="." method="_on_button_spy_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ButtonSpy" to="." method="_on_button_spy_pressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonStart" to="." method="_on_button_start_pressed"]
